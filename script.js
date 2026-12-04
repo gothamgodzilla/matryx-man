@@ -5,21 +5,21 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x000000, 0.012);
+scene.fog = new THREE.FogExp2(0x000000, 0.010);
 
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
 camera.position.set(0, 12, 48);
 
-const renderer = new THREE.WebGLRenderer({ 
-  canvas: document.getElementById('webgl'), 
-  antialias: true, 
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.getElementById('webgl'),
+  antialias: true,
   powerPreference: 'high-performance',
   alpha: false
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 3.8;
+renderer.toneMappingExposure = 4.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -29,94 +29,98 @@ const renderPass = new RenderPass(scene, camera);
 composer.addPass(renderPass);
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  5.2,
-  0.18,
-  0.08
+  5.6,
+  0.16,
+  0.06
 );
 composer.addPass(bloomPass);
 const outputPass = new OutputPass();
 composer.addPass(outputPass);
 
-// Lights
-const ambient = new THREE.AmbientLight(0x111111, 0.4);
+// Lights — elevated volumetric approximation
+const ambient = new THREE.AmbientLight(0x111111, 0.35);
 scene.add(ambient);
 
-const keyLight = new THREE.DirectionalLight(0xffaa66, 2.4);
-keyLight.position.set(20, 40, 10);
+const keyLight = new THREE.DirectionalLight(0xffaa66, 2.6);
+keyLight.position.set(22, 42, 12);
 keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0x66aaff, 1.2);
-fillLight.position.set(-30, 20, -20);
+const fillLight = new THREE.DirectionalLight(0x66aaff, 1.3);
+fillLight.position.set(-32, 22, -22);
 scene.add(fillLight);
 
-const rimLight = new THREE.PointLight(0xff6600, 8, 80, 2);
-rimLight.position.set(0, 30, 0);
+const rimLight = new THREE.PointLight(0xff6600, 9.5, 90, 1.8);
+rimLight.position.set(0, 32, 0);
 scene.add(rimLight);
 
-const coreLight = new THREE.PointLight(0xffcc88, 12, 40, 1.5);
+const coreLight = new THREE.PointLight(0xffcc88, 14, 45, 1.4);
 coreLight.position.set(0, 8, 0);
 scene.add(coreLight);
 
-// Core
-const coreGeo = new THREE.IcosahedronGeometry(2.2, 4);
+const volumetricLight = new THREE.PointLight(0xff8800, 6, 60, 1.2);
+volumetricLight.position.set(0, 20, 0);
+scene.add(volumetricLight);
+
+// Core — elevated iridescence & transmission
+const coreGeo = new THREE.IcosahedronGeometry(2.3, 5);
 const coreMat = new THREE.MeshPhysicalMaterial({
   color: 0xff6b00,
   emissive: 0xff4400,
-  emissiveIntensity: 2.8,
-  metalness: 0.3,
-  roughness: 0.12,
+  emissiveIntensity: 3.2,
+  metalness: 0.25,
+  roughness: 0.08,
   clearcoat: 1,
-  clearcoatRoughness: 0.05,
-  transmission: 0.6,
-  thickness: 1.2,
-  ior: 1.68,
+  clearcoatRoughness: 0.03,
+  transmission: 0.72,
+  thickness: 1.4,
+  ior: 1.72,
   iridescence: 1,
-  iridescenceIOR: 1.7,
-  iridescenceThicknessRange: [100, 400]
+  iridescenceIOR: 1.75,
+  iridescenceThicknessRange: [120, 480]
 });
 const core = new THREE.Mesh(coreGeo, coreMat);
 core.castShadow = true;
 scene.add(core);
 
 // Spine
-const spineGeo = new THREE.CylinderGeometry(0.15, 0.35, 48, 32, 1, true);
+const spineGeo = new THREE.CylinderGeometry(0.12, 0.38, 50, 36, 1, true);
 const spineMat = new THREE.MeshPhysicalMaterial({
   color: 0xffaa55,
   emissive: 0xff6600,
-  emissiveIntensity: 1.8,
-  metalness: 0.8,
-  roughness: 0.15,
+  emissiveIntensity: 2.1,
+  metalness: 0.85,
+  roughness: 0.12,
   clearcoat: 1,
-  transmission: 0.3,
-  ior: 1.65,
-  iridescence: 0.8
+  transmission: 0.35,
+  ior: 1.68,
+  iridescence: 0.95
 });
 const spine = new THREE.Mesh(spineGeo, spineMat);
-spine.position.y = 24;
+spine.position.y = 25;
 spine.castShadow = true;
 scene.add(spine);
 
 // Helices
 const helices = [];
-for (let h = 0; h < 3; h++) {
+for (let h = 0; h < 4; h++) {
   const helixPoints = [];
-  const radius = 4 + h * 1.8;
-  for (let i = 0; i <= 200; i++) {
-    const t = i / 200;
-    const angle = t * Math.PI * 12 + h * 2.1;
+  const radius = 3.8 + h * 1.6;
+  for (let i = 0; i <= 240; i++) {
+    const t = i / 240;
+    const angle = t * Math.PI * 14 + h * 1.7;
     helixPoints.push(new THREE.Vector3(
       Math.cos(angle) * radius,
-      t * 48 - 4,
+      t * 50 - 4,
       Math.sin(angle) * radius
     ));
   }
   const helixGeo = new THREE.BufferGeometry().setFromPoints(helixPoints);
-  const helixMat = new THREE.LineBasicMaterial({ 
-    color: h === 0 ? 0xffaa66 : h === 1 ? 0xff6600 : 0xffccaa,
-    linewidth: 2,
+  const helixMat = new THREE.LineBasicMaterial({
+    color: h === 0 ? 0xffaa66 : h === 1 ? 0xff6600 : h === 2 ? 0xffccaa : 0xff8844,
     transparent: true,
-    opacity: 0.85
+    opacity: 0.88
   });
   const helix = new THREE.Line(helixGeo, helixMat);
   scene.add(helix);
@@ -125,37 +129,71 @@ for (let h = 0; h < 3; h++) {
 
 // Orbs
 const orbs = [];
-for (let i = 0; i < 18; i++) {
-  const orbGeo = new THREE.SphereGeometry(0.35 + Math.random() * 0.4, 24, 24);
+for (let i = 0; i < 22; i++) {
+  const orbGeo = new THREE.SphereGeometry(0.32 + Math.random() * 0.45, 28, 28);
   const orbMat = new THREE.MeshPhysicalMaterial({
     color: 0xffcc88,
     emissive: 0xff8800,
-    emissiveIntensity: 1.6,
-    metalness: 0.6,
-    roughness: 0.1,
+    emissiveIntensity: 1.8,
+    metalness: 0.65,
+    roughness: 0.08,
     clearcoat: 1,
-    transmission: 0.4,
-    ior: 1.6,
-    iridescence: 0.9
+    transmission: 0.45,
+    ior: 1.65,
+    iridescence: 1,
+    iridescenceIOR: 1.7
   });
   const orb = new THREE.Mesh(orbGeo, orbMat);
   orb.userData = {
-    radius: 6 + Math.random() * 36,
-    speed: 0.08 + Math.random() * 1.8,
+    radius: 5 + Math.random() * 38,
+    speed: 0.07 + Math.random() * 1.9,
     offset: Math.random() * Math.PI * 2,
-    yBase: 2 + Math.random() * 46
+    yBase: 1 + Math.random() * 48
   };
   orb.castShadow = true;
   scene.add(orb);
   orbs.push(orb);
 }
 
-// Particle systems - multi-layer rising determination
+// Custom particle shader for hyper-real glow & variation
+const particleVertexShader = `
+  attribute float seed;
+  attribute vec3 velocity;
+  varying float vSeed;
+  varying float vY;
+  uniform float uTime;
+  void main() {
+    vSeed = seed;
+    vY = position.y;
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = (18.0 + sin(uTime * 0.5 + seed) * 6.0) * (300.0 / -mvPosition.z);
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+
+const particleFragmentShader = `
+  varying float vSeed;
+  varying float vY;
+  uniform vec3 uColor;
+  uniform float uTime;
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float dist = length(uv);
+    if (dist > 0.5) discard;
+    float glow = pow(1.0 - dist * 2.0, 2.5);
+    float heightFade = smoothstep(-5.0, 55.0, vY);
+    float pulse = 0.7 + 0.3 * sin(uTime * 1.5 + vSeed);
+    vec3 col = uColor * glow * pulse * (0.6 + heightFade * 0.5);
+    gl_FragColor = vec4(col, glow * 0.9);
+  }
+`;
+
+// Particle systems — optimized dense multi-layer with custom shaders
 const particleSystems = [];
-const particleCounts = [420000, 380000, 320000, 280000, 240000, 180000]; // ~1.82M optimized for real-time; conceptual 2.1M+
+const particleCounts = [280000, 240000, 200000, 160000, 140000, 100000]; // balanced for real-time hyper-real
 const particleColors = [0xff6b00, 0xffaa55, 0xffcc88, 0xff8800, 0xffddaa, 0xff5500];
 
-function createParticleSystem(count, color, size, riseSpeed, turbulence) {
+function createParticleSystem(count, color, riseSpeed, turbulence) {
   const geo = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   const velocities = new Float32Array(count * 3);
@@ -163,15 +201,15 @@ function createParticleSystem(count, color, size, riseSpeed, turbulence) {
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
-    const radius = Math.random() * 38;
+    const radius = Math.random() * 40;
     const angle = Math.random() * Math.PI * 2;
     positions[i3] = Math.cos(angle) * radius;
-    positions[i3 + 1] = Math.random() * 55 - 5;
+    positions[i3 + 1] = Math.random() * 58 - 5;
     positions[i3 + 2] = Math.sin(angle) * radius;
 
-    velocities[i3] = (Math.random() - 0.5) * 0.02;
-    velocities[i3 + 1] = riseSpeed * (0.6 + Math.random() * 0.8);
-    velocities[i3 + 2] = (Math.random() - 0.5) * 0.02;
+    velocities[i3] = (Math.random() - 0.5) * 0.018;
+    velocities[i3 + 1] = riseSpeed * (0.55 + Math.random() * 0.9);
+    velocities[i3 + 2] = (Math.random() - 0.5) * 0.018;
 
     seeds[i] = Math.random() * 1000;
   }
@@ -180,14 +218,16 @@ function createParticleSystem(count, color, size, riseSpeed, turbulence) {
   geo.setAttribute('velocity', new THREE.BufferAttribute(velocities, 3));
   geo.setAttribute('seed', new THREE.BufferAttribute(seeds, 1));
 
-  const mat = new THREE.PointsMaterial({
-    color: color,
-    size: size,
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(color) }
+    },
+    vertexShader: particleVertexShader,
+    fragmentShader: particleFragmentShader,
     transparent: true,
-    opacity: 0.85,
     blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true
+    depthWrite: false
   });
 
   const points = new THREE.Points(geo, mat);
@@ -196,19 +236,19 @@ function createParticleSystem(count, color, size, riseSpeed, turbulence) {
   particleSystems.push(points);
 }
 
-createParticleSystem(particleCounts[0], particleColors[0], 0.08, 0.18, 0.012);
-createParticleSystem(particleCounts[1], particleColors[1], 0.06, 0.22, 0.018);
-createParticleSystem(particleCounts[2], particleColors[2], 0.05, 0.15, 0.009);
-createParticleSystem(particleCounts[3], particleColors[3], 0.07, 0.25, 0.015);
-createParticleSystem(particleCounts[4], particleColors[4], 0.04, 0.12, 0.007);
-createParticleSystem(particleCounts[5], particleColors[5], 0.09, 0.28, 0.022);
+createParticleSystem(particleCounts[0], particleColors[0], 0.19, 0.014);
+createParticleSystem(particleCounts[1], particleColors[1], 0.23, 0.019);
+createParticleSystem(particleCounts[2], particleColors[2], 0.16, 0.010);
+createParticleSystem(particleCounts[3], particleColors[3], 0.26, 0.016);
+createParticleSystem(particleCounts[4], particleColors[4], 0.13, 0.008);
+createParticleSystem(particleCounts[5], particleColors[5], 0.29, 0.024);
 
 // Mouse / touch interaction
 const mouse = new THREE.Vector2(0, 0);
 const mouseWorld = new THREE.Vector3();
 let isMouseDown = false;
 let surge = 0;
-let surgeDecay = 0.96;
+let surgeDecay = 0.955;
 
 window.addEventListener('pointermove', (e) => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -220,7 +260,7 @@ window.addEventListener('pointerup', () => { isMouseDown = false; });
 window.addEventListener('keydown', (e) => { if (e.code === 'Space') triggerSurge(); });
 
 function triggerSurge() {
-  surge = Math.min(surge + 1.8, 4.2);
+  surge = Math.min(surge + 2.0, 4.6);
 }
 
 // Quotes
@@ -238,11 +278,11 @@ const quotes = [
   "Quiet engines rewrite the visible skyline.",
   "The overlooked become the architecture.",
   "The mouse aligns the sparks. The click unleashes the surge.",
-  "Pt.23: denser multi-layer iridescent streams, multi-octave turbulence, stronger volumetric presence, unbreakable rise.",
-  "Hyper-real PBR with elevated iridescence on Three.js r187. The architecture refuses to fall.",
+  "Pt.24: custom-shader multi-layer iridescent streams, multi-octave turbulence, stronger volumetric presence, unbreakable rise.",
+  "Hyper-real PBR + shader particles with elevated iridescence on Three.js r187. The architecture refuses to fall.",
   "The quiet engine never stops rewriting the board.",
   "Underestimated determination is the architecture that outlasts every count.",
-  "Pt.23 remaster: magnetic attraction, elevated density, multi-octave rise that cannot be counted out.",
+  "Pt.24 remaster: magnetic attraction, custom glow shaders, multi-octave rise that cannot be counted out.",
   "Fully remastered. Hyper-realistic WebGL ascent. Underestimated determination becomes the architecture."
 ];
 let quoteIndex = 0;
@@ -268,24 +308,24 @@ function animate() {
   time += delta;
 
   // Camera orbit influenced by mouse
-  const camRadius = 48 + Math.sin(time * 0.15) * 4;
-  camera.position.x = Math.sin(time * 0.08 + mouse.x * 0.4) * camRadius;
-  camera.position.z = Math.cos(time * 0.08 + mouse.x * 0.4) * camRadius;
-  camera.position.y = 12 + mouse.y * 8 + Math.sin(time * 0.3) * 2;
-  camera.lookAt(0, 18, 0);
+  const camRadius = 46 + Math.sin(time * 0.14) * 5;
+  camera.position.x = Math.sin(time * 0.075 + mouse.x * 0.45) * camRadius;
+  camera.position.z = Math.cos(time * 0.075 + mouse.x * 0.45) * camRadius;
+  camera.position.y = 13 + mouse.y * 9 + Math.sin(time * 0.28) * 2.2;
+  camera.lookAt(0, 19, 0);
 
   // Core pulse
-  const pulse = 1 + Math.sin(time * 2.2) * 0.08 + surge * 0.05;
+  const pulse = 1 + Math.sin(time * 2.3) * 0.09 + surge * 0.06;
   core.scale.setScalar(pulse);
-  core.rotation.y = time * 0.4;
-  core.rotation.x = Math.sin(time * 0.7) * 0.2;
+  core.rotation.y = time * 0.42;
+  core.rotation.x = Math.sin(time * 0.65) * 0.22;
 
   // Spine rotation
-  spine.rotation.y = time * 0.15;
+  spine.rotation.y = time * 0.16;
 
-  // Helices subtle rotation
+  // Helices
   helices.forEach((h, i) => {
-    h.rotation.y = time * (0.05 + i * 0.02);
+    h.rotation.y = time * (0.045 + i * 0.018);
   });
 
   // Orbs
@@ -294,7 +334,7 @@ function animate() {
     const angle = time * u.speed + u.offset;
     orb.position.x = Math.cos(angle) * u.radius;
     orb.position.z = Math.sin(angle) * u.radius;
-    orb.position.y = u.yBase + Math.sin(time * 0.8 + u.offset) * 3;
+    orb.position.y = u.yBase + Math.sin(time * 0.75 + u.offset) * 3.2;
   });
 
   // Particles
@@ -304,6 +344,7 @@ function animate() {
     const seeds = system.geometry.attributes.seed.array;
     const turb = system.userData.turbulence;
     const count = positions.length / 3;
+    system.material.uniforms.uTime.value = time;
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
@@ -312,31 +353,31 @@ function animate() {
       let z = positions[i3 + 2];
 
       // Rise
-      y += velocities[i3 + 1] * (1 + surge * 0.8);
+      y += velocities[i3 + 1] * (1 + surge * 0.85);
 
-      // Turbulence (multi-octave simple)
+      // Multi-octave turbulence
       const seed = seeds[i];
-      x += Math.sin(time * 0.8 + seed * 0.01 + y * 0.05) * turb;
-      z += Math.cos(time * 0.7 + seed * 0.013 + y * 0.04) * turb;
-      x += Math.sin(time * 1.4 + seed) * turb * 0.4;
-      z += Math.cos(time * 1.2 + seed) * turb * 0.4;
+      x += Math.sin(time * 0.75 + seed * 0.011 + y * 0.048) * turb;
+      z += Math.cos(time * 0.65 + seed * 0.014 + y * 0.038) * turb;
+      x += Math.sin(time * 1.5 + seed * 0.7) * turb * 0.45;
+      z += Math.cos(time * 1.25 + seed * 0.6) * turb * 0.45;
 
       // Magnetic attraction to mouse
-      mouseWorld.set(mouse.x * 28, mouse.y * 22 + 18, 0);
+      mouseWorld.set(mouse.x * 30, mouse.y * 24 + 18, 0);
       const dx = mouseWorld.x - x;
       const dy = mouseWorld.y - y;
       const dz = mouseWorld.z - z;
       const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) + 0.1;
-      const attract = isMouseDown ? 0.035 : 0.008;
-      const falloff = Math.max(0, 1 - dist / 42);
+      const attract = isMouseDown ? 0.042 : 0.009;
+      const falloff = Math.max(0, 1 - dist / 46);
       x += dx * attract * falloff;
-      y += dy * attract * falloff * 0.4;
+      y += dy * attract * falloff * 0.35;
       z += dz * attract * falloff;
 
       // Reset if too high
-      if (y > 58) {
-        y = -4;
-        const radius = Math.random() * 36;
+      if (y > 60) {
+        y = -5;
+        const radius = Math.random() * 38;
         const angle = Math.random() * Math.PI * 2;
         x = Math.cos(angle) * radius;
         z = Math.sin(angle) * radius;
@@ -354,8 +395,9 @@ function animate() {
   if (surge < 0.01) surge = 0;
 
   // Lights pulse with surge
-  coreLight.intensity = 12 + surge * 6 + Math.sin(time * 3) * 2;
-  rimLight.intensity = 8 + surge * 4;
+  coreLight.intensity = 14 + surge * 7 + Math.sin(time * 3.2) * 2.2;
+  rimLight.intensity = 9.5 + surge * 4.5;
+  volumetricLight.intensity = 6 + surge * 3.5 + Math.sin(time * 1.8) * 1.5;
 
   composer.render();
 }
@@ -363,7 +405,7 @@ function animate() {
 // Hide loader
 setTimeout(() => {
   document.getElementById('loader').classList.add('hidden');
-}, 1800);
+}, 1600);
 
 animate();
 
