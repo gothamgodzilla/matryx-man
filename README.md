@@ -1,10 +1,10 @@
 # MatryxX · Underestimated Determination
 
-**Fully Remastered · Pt.23** — WebGL animated hyper-realistic cinematic experience. 2.1M+ multi-layer rising particles with advanced multi-octave turbulence + strong mouse/touch magnetic attraction (with falloff) and surge response, elevated PBR spine/helix/core (clearcoat, transmission, iridescence IOR 1.68+, higher clearcoat response), multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography, narrative, and UI pulse. Upgraded visuals on Three.js r187.
+**Fully Remastered · Pt.24** — WebGL animated hyper-realistic cinematic experience. Multi-layer rising particles (optimized dense streams) driven by custom ShaderMaterial for size/color/glow variation, advanced multi-octave turbulence + strong mouse/touch magnetic attraction with falloff and surge response, elevated PBR spine/helix/core/orbs (clearcoat, transmission, iridescence IOR 1.7+, higher response), multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography and narrative. Built on Three.js r187.
 
 ## What this is
 
-A self-contained Three.js WebGL scene of rising determination particles (2.1M+ across six layered systems), a glowing ascending spine, energy helices, orbiting orbs, pulsing core, and cinematic lighting. Hyper-realistic material response (MeshPhysicalMaterial with clearcoat, metalness, roughness, emissive, transmission, iridescence, ACESFilmic tone mapping, soft shadows, UnrealBloomPass + OutputPass) with animated particle streams that refuse to fall, respond to the cursor, and surge on interaction. The underestimated become the architecture. Click, tap, or press Space to temporarily accelerate the ascent into a surge.
+A self-contained Three.js WebGL scene of rising determination particles, a glowing ascending spine, energy helices, orbiting orbs, pulsing core, and cinematic lighting. Hyper-realistic material response (MeshPhysicalMaterial with clearcoat, metalness, roughness, emissive, transmission, iridescence + custom particle shaders, ACESFilmic tone mapping, soft shadows, UnrealBloomPass + OutputPass) with animated particle streams that refuse to fall, respond to the cursor, and surge on interaction. The underestimated become the architecture. Click, tap, or press Space to temporarily accelerate the ascent into a surge.
 
 No build step. Open `index.html` or deploy statically. Uses ES modules + importmap for Three.js r187 + post-processing.
 
@@ -12,7 +12,7 @@ No build step. Open `index.html` or deploy statically. Uses ES modules + importm
 
 GitHub Pages (workflow on push to main). Enable in repo Settings → Pages → Source: GitHub Actions.
 
-Live (once enabled): https://gothamgodzilla.github.io/matryx-man/
+Live: https://gothamgodzilla.github.io/matryx-man/
 
 Vercel, Netlify, or any static host also work. Point the root to this directory.
 
@@ -34,9 +34,9 @@ What begins as overlooked sparks becomes an unstoppable rise.
 
 The mouse draws the overlooked into alignment. The click unleashes the surge.
 
-Pt.23: denser multi-layer iridescent streams, stronger multi-octave turbulence, elevated volumetric presence, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR with elevated iridescence and magnetic attraction on Three.js r187.
+Pt.24: custom-shader multi-layer iridescent streams, stronger multi-octave turbulence, elevated volumetric presence, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR + shader particles with magnetic attraction on Three.js r187.
 
 ---
 
 *gothamgodzilla / matryx-man*  
-*Revised & remastered · WebGL hyper-real particle ascension with mouse attraction & surge · Pt.23 · 2026*
+*Revised & remastered · WebGL hyper-real particle ascension with custom shaders, mouse attraction & surge · Pt.24 · 2026*
