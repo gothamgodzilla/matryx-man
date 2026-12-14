@@ -1,6 +1,6 @@
 # MatryxX · Underestimated Determination
 
-**Fully Remastered · Pt.27** — WebGL animated hyper-realistic cinematic experience. GPU-driven multi-layer rising particles with custom ShaderMaterial for size/color/glow variation, advanced multi-octave turbulence + strong mouse/touch magnetic attraction with falloff and surge response, elevated PBR spine/helix/core/orbs (clearcoat, transmission, iridescence IOR 1.8+, higher response), multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography and narrative. Built on Three.js r187.
+**Fully Remastered · Pt.28** — WebGL animated hyper-realistic cinematic experience. GPU-driven multi-layer rising particles with custom ShaderMaterial for size/color/glow variation, advanced multi-octave turbulence + strong mouse/touch magnetic attraction with falloff and surge response, elevated PBR spine/helix/core/orbs (clearcoat, transmission, iridescence IOR 1.8+, higher response), multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography and narrative. Built on Three.js r187.
 
 ## What this is
 
@@ -34,9 +34,9 @@ What begins as overlooked sparks becomes an unstoppable rise.
 
 The mouse draws the overlooked into alignment. The click unleashes the surge.
 
-Pt.27: GPU-driven multi-layer iridescent streams, stronger multi-octave turbulence, elevated volumetric presence, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR + shader particles with magnetic attraction on Three.js r187.
+Pt.28: denser GPU-driven multi-layer iridescent streams, stronger multi-octave turbulence, elevated volumetric presence, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR + shader particles with magnetic attraction on Three.js r187.
 
 ---
 
 *gothamgodzilla / matryx-man*  
-*Revised & remastered · WebGL hyper-real particle ascension with custom shaders, mouse attraction & surge · Pt.27 · 2026*
+*Revised & remastered · WebGL hyper-real particle ascension with custom shaders, mouse attraction & surge · Pt.28 · 2026*
