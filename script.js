@@ -5,7 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x000000, 0.0065);
+scene.fog = new THREE.FogExp2(0x000000, 0.0062);
 scene.background = new THREE.Color(0x000000);
 
 const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 4000);
@@ -20,7 +20,7 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 3.6;
+renderer.toneMappingExposure = 3.7;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -30,19 +30,19 @@ const renderPass = new RenderPass(scene, camera);
 composer.addPass(renderPass);
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  5.6,
-  0.18,
-  0.08
+  5.8,
+  0.17,
+  0.07
 );
 composer.addPass(bloomPass);
 const outputPass = new OutputPass();
 composer.addPass(outputPass);
 
 // Lights
-const ambient = new THREE.AmbientLight(0x0a0a12, 0.1);
+const ambient = new THREE.AmbientLight(0x0a0a12, 0.08);
 scene.add(ambient);
 
-const keyLight = new THREE.DirectionalLight(0xffbb77, 3.8);
+const keyLight = new THREE.DirectionalLight(0xffbb77, 4.0);
 keyLight.position.set(32, 55, 18);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
@@ -50,19 +50,19 @@ keyLight.shadow.camera.near = 0.5;
 keyLight.shadow.camera.far = 220;
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0x4488ff, 1.3);
+const fillLight = new THREE.DirectionalLight(0x4488ff, 1.4);
 fillLight.position.set(-45, 28, -32);
 scene.add(fillLight);
 
-const rimLight = new THREE.PointLight(0xff5500, 16, 140, 2);
+const rimLight = new THREE.PointLight(0xff5500, 17, 150, 2);
 rimLight.position.set(0, 42, 0);
 scene.add(rimLight);
 
-const coreLight = new THREE.PointLight(0xffaa66, 22, 75, 1.4);
+const coreLight = new THREE.PointLight(0xffaa66, 24, 80, 1.4);
 coreLight.position.set(0, 12, 0);
 scene.add(coreLight);
 
-const volumetricLight = new THREE.PointLight(0xff7700, 10, 100, 1.2);
+const volumetricLight = new THREE.PointLight(0xff7700, 11, 110, 1.2);
 volumetricLight.position.set(0, 28, 0);
 scene.add(volumetricLight);
 
@@ -70,11 +70,11 @@ scene.add(volumetricLight);
 const groundGeo = new THREE.PlaneGeometry(200, 200);
 const groundMat = new THREE.MeshPhysicalMaterial({
   color: 0x050505,
-  metalness: 0.95,
-  roughness: 0.08,
+  metalness: 0.96,
+  roughness: 0.07,
   clearcoat: 1,
-  clearcoatRoughness: 0.02,
-  reflectivity: 0.9
+  clearcoatRoughness: 0.015,
+  reflectivity: 0.92
 });
 const ground = new THREE.Mesh(groundGeo, groundMat);
 ground.rotation.x = -Math.PI / 2;
@@ -83,22 +83,22 @@ ground.receiveShadow = true;
 scene.add(ground);
 
 // Core
-const coreGeo = new THREE.IcosahedronGeometry(3.0, 7);
+const coreGeo = new THREE.IcosahedronGeometry(3.1, 7);
 const coreMat = new THREE.MeshPhysicalMaterial({
   color: 0xff5a00,
   emissive: 0xff3300,
-  emissiveIntensity: 5.4,
-  metalness: 0.12,
-  roughness: 0.03,
+  emissiveIntensity: 5.6,
+  metalness: 0.1,
+  roughness: 0.025,
   clearcoat: 1,
-  clearcoatRoughness: 0.008,
-  transmission: 0.88,
-  thickness: 2.4,
-  ior: 1.85,
+  clearcoatRoughness: 0.006,
+  transmission: 0.9,
+  thickness: 2.5,
+  ior: 1.88,
   iridescence: 1,
-  iridescenceIOR: 1.95,
-  iridescenceThicknessMinimum: 180,
-  iridescenceThicknessMaximum: 900
+  iridescenceIOR: 1.98,
+  iridescenceThicknessMinimum: 200,
+  iridescenceThicknessMaximum: 950
 });
 const core = new THREE.Mesh(coreGeo, coreMat);
 core.castShadow = true;
@@ -106,20 +106,23 @@ core.position.y = 2;
 scene.add(core);
 
 // Spine
-const spineGeo = new THREE.CylinderGeometry(0.12, 0.48, 64, 64, 1, true);
+const spineGeo = new THREE.CylinderGeometry(0.12, 0.5, 66, 64, 1, true);
 const spineMat = new THREE.MeshPhysicalMaterial({
   color: 0xff9944,
   emissive: 0xff5500,
-  emissiveIntensity: 3.6,
-  metalness: 0.92,
-  roughness: 0.06,
+  emissiveIntensity: 3.8,
+  metalness: 0.93,
+  roughness: 0.05,
   clearcoat: 1,
-  transmission: 0.6,
-  ior: 1.8,
-  iridescence: 1
+  transmission: 0.62,
+  ior: 1.82,
+  iridescence: 1,
+  iridescenceIOR: 1.9,
+  iridescenceThicknessMinimum: 150,
+  iridescenceThicknessMaximum: 800
 });
 const spine = new THREE.Mesh(spineGeo, spineMat);
-spine.position.y = 32;
+spine.position.y = 33;
 spine.castShadow = true;
 scene.add(spine);
 
@@ -127,13 +130,13 @@ scene.add(spine);
 const helices = [];
 for (let h = 0; h < 10; h++) {
   const helixPoints = [];
-  const radius = 3.8 + h * 1.5;
+  const radius = 3.9 + h * 1.55;
   for (let i = 0; i <= 360; i++) {
     const t = i / 360;
     const angle = t * Math.PI * 22 + h * 0.95;
     helixPoints.push(new THREE.Vector3(
       Math.cos(angle) * radius,
-      t * 66 - 6,
+      t * 68 - 6,
       Math.sin(angle) * radius
     ));
   }
@@ -141,7 +144,7 @@ for (let h = 0; h < 10; h++) {
   const helixMat = new THREE.LineBasicMaterial({
     color: [0xffaa66, 0xff6600, 0xffccaa, 0xff8844, 0xffddbb, 0xff4422, 0xff9922, 0xffcc66, 0xff7733, 0xffbb55][h],
     transparent: true,
-    opacity: 0.82
+    opacity: 0.84
   });
   const helix = new THREE.Line(helixGeo, helixMat);
   scene.add(helix);
@@ -150,26 +153,28 @@ for (let h = 0; h < 10; h++) {
 
 // Orbs
 const orbs = [];
-for (let i = 0; i < 48; i++) {
-  const orbGeo = new THREE.SphereGeometry(0.2 + Math.random() * 0.6, 36, 36);
+for (let i = 0; i < 52; i++) {
+  const orbGeo = new THREE.SphereGeometry(0.2 + Math.random() * 0.62, 36, 36);
   const orbMat = new THREE.MeshPhysicalMaterial({
     color: 0xffcc99,
     emissive: 0xff7700,
-    emissiveIntensity: 2.6,
-    metalness: 0.72,
-    roughness: 0.04,
+    emissiveIntensity: 2.8,
+    metalness: 0.74,
+    roughness: 0.035,
     clearcoat: 1,
-    transmission: 0.65,
-    ior: 1.75,
+    transmission: 0.68,
+    ior: 1.78,
     iridescence: 1,
-    iridescenceIOR: 1.85
+    iridescenceIOR: 1.88,
+    iridescenceThicknessMinimum: 120,
+    iridescenceThicknessMaximum: 700
   });
   const orb = new THREE.Mesh(orbGeo, orbMat);
   orb.userData = {
-    radius: 4.5 + Math.random() * 50,
-    speed: 0.03 + Math.random() * 2.6,
+    radius: 4.6 + Math.random() * 52,
+    speed: 0.03 + Math.random() * 2.7,
     offset: Math.random() * Math.PI * 2,
-    yBase: 1 + Math.random() * 62
+    yBase: 1 + Math.random() * 64
   };
   orb.castShadow = true;
   scene.add(orb);
@@ -191,32 +196,34 @@ const particleVertexShader = `
   void main() {
     vSeed = seed;
     vec3 pos = initialPos;
-    float t = uTime * 0.42 + seed * 0.0012;
+    float t = uTime * 0.44 + seed * 0.0012;
 
-    float rise = velocity.y * (1.0 + uSurge * 1.45) * uTime * 9.2;
-    pos.y = mod(initialPos.y + rise, 76.0) - 10.0;
+    float rise = velocity.y * (1.0 + uSurge * 1.5) * uTime * 9.4;
+    pos.y = mod(initialPos.y + rise, 78.0) - 10.0;
 
-    float turb = 0.016 + uSurge * 0.011;
-    pos.x += sin(t * 0.92 + seed * 0.011 + pos.y * 0.045) * turb * 32.0;
-    pos.z += cos(t * 0.72 + seed * 0.014 + pos.y * 0.039) * turb * 32.0;
-    pos.x += sin(t * 1.85 + seed * 0.55) * turb * 16.0;
-    pos.z += cos(t * 1.48 + seed * 0.45) * turb * 16.0;
-    pos.x += sin(t * 3.4 + seed * 0.85) * turb * 7.5;
-    pos.z += cos(t * 2.75 + seed * 0.72) * turb * 7.5;
-    pos.x += sin(t * 5.1 + seed * 1.1) * turb * 3.2;
-    pos.z += cos(t * 4.3 + seed * 0.95) * turb * 3.2;
+    float turb = 0.018 + uSurge * 0.012;
+    pos.x += sin(t * 0.92 + seed * 0.011 + pos.y * 0.045) * turb * 34.0;
+    pos.z += cos(t * 0.72 + seed * 0.014 + pos.y * 0.039) * turb * 34.0;
+    pos.x += sin(t * 1.85 + seed * 0.55) * turb * 17.0;
+    pos.z += cos(t * 1.48 + seed * 0.45) * turb * 17.0;
+    pos.x += sin(t * 3.4 + seed * 0.85) * turb * 8.0;
+    pos.z += cos(t * 2.75 + seed * 0.72) * turb * 8.0;
+    pos.x += sin(t * 5.1 + seed * 1.1) * turb * 3.5;
+    pos.z += cos(t * 4.3 + seed * 0.95) * turb * 3.5;
+    pos.x += sin(t * 7.2 + seed * 1.4) * turb * 1.8;
+    pos.z += cos(t * 6.1 + seed * 1.25) * turb * 1.8;
 
-    vec3 mouseWorld = vec3(uMouse.x * 45.0, uMouse.y * 35.0 + 26.0, 0.0);
+    vec3 mouseWorld = vec3(uMouse.x * 46.0, uMouse.y * 36.0 + 26.0, 0.0);
     vec3 toMouse = mouseWorld - pos;
     float dist = length(toMouse) + 0.4;
-    float attractStr = uAttract * (1.0 - smoothstep(0.0, 70.0, dist));
-    pos += toMouse * attractStr * 0.92;
+    float attractStr = uAttract * (1.0 - smoothstep(0.0, 72.0, dist));
+    pos += toMouse * attractStr * 0.95;
 
     vHeight = pos.y;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-    float sizePulse = 1.0 + sin(uTime * 0.9 + seed) * 0.5 + uSurge * 0.4;
-    gl_PointSize = (16.5 * sizePulse) * (320.0 / -mvPosition.z);
+    float sizePulse = 1.0 + sin(uTime * 0.95 + seed) * 0.52 + uSurge * 0.42;
+    gl_PointSize = (17.0 * sizePulse) * (320.0 / -mvPosition.z);
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
@@ -233,21 +240,21 @@ const particleFragmentShader = `
     float dist = length(uv);
     if (dist > 0.5) discard;
 
-    float glow = pow(1.0 - dist * 2.0, 3.2);
-    float heightFade = smoothstep(-10.0, 68.0, vHeight);
-    float pulse = 0.6 + 0.4 * sin(uTime * 1.85 + vSeed) + uSurge * 0.32;
+    float glow = pow(1.0 - dist * 2.0, 3.4);
+    float heightFade = smoothstep(-10.0, 70.0, vHeight);
+    float pulse = 0.6 + 0.4 * sin(uTime * 1.9 + vSeed) + uSurge * 0.34;
 
-    vec3 col = uColor * glow * pulse * (0.38 + heightFade * 0.82);
-    col.r += sin(vSeed + uTime * 1.1) * 0.1;
-    col.g += cos(vSeed * 1.5) * 0.07;
-    col.b += sin(vSeed * 0.75 + uTime * 0.6) * 0.04;
+    vec3 col = uColor * glow * pulse * (0.38 + heightFade * 0.84);
+    col.r += sin(vSeed + uTime * 1.15) * 0.11;
+    col.g += cos(vSeed * 1.5) * 0.08;
+    col.b += sin(vSeed * 0.75 + uTime * 0.65) * 0.045;
 
     gl_FragColor = vec4(col, glow * 0.97);
   }
 `;
 
 const particleSystems = [];
-const particleCounts = [480000, 380000, 300000, 240000, 190000, 150000];
+const particleCounts = [420000, 340000, 270000, 210000, 170000, 130000];
 const particleColors = [0xff6b00, 0xffaa55, 0xffcc88, 0xff8800, 0xff5500, 0xffaa22];
 
 function createParticleSystem(count, color, riseSpeed) {
@@ -258,10 +265,10 @@ function createParticleSystem(count, color, riseSpeed) {
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
-    const radius = Math.random() * 55;
+    const radius = Math.random() * 56;
     const angle = Math.random() * Math.PI * 2;
     initialPos[i3] = Math.cos(angle) * radius;
-    initialPos[i3 + 1] = Math.random() * 76 - 10;
+    initialPos[i3 + 1] = Math.random() * 78 - 10;
     initialPos[i3 + 2] = Math.sin(angle) * radius;
 
     velocities[i3] = (Math.random() - 0.5) * 0.014;
@@ -281,7 +288,7 @@ function createParticleSystem(count, color, riseSpeed) {
       uTime: { value: 0 },
       uSurge: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uAttract: { value: 0.014 },
+      uAttract: { value: 0.015 },
       uColor: { value: new THREE.Color(color) }
     },
     vertexShader: particleVertexShader,
@@ -296,17 +303,17 @@ function createParticleSystem(count, color, riseSpeed) {
   particleSystems.push(points);
 }
 
-createParticleSystem(particleCounts[0], particleColors[0], 0.26);
-createParticleSystem(particleCounts[1], particleColors[1], 0.21);
-createParticleSystem(particleCounts[2], particleColors[2], 0.30);
-createParticleSystem(particleCounts[3], particleColors[3], 0.18);
-createParticleSystem(particleCounts[4], particleColors[4], 0.34);
-createParticleSystem(particleCounts[5], particleColors[5], 0.23);
+createParticleSystem(particleCounts[0], particleColors[0], 0.27);
+createParticleSystem(particleCounts[1], particleColors[1], 0.22);
+createParticleSystem(particleCounts[2], particleColors[2], 0.31);
+createParticleSystem(particleCounts[3], particleColors[3], 0.19);
+createParticleSystem(particleCounts[4], particleColors[4], 0.35);
+createParticleSystem(particleCounts[5], particleColors[5], 0.24);
 
 const mouse = new THREE.Vector2(0, 0);
 let isMouseDown = false;
 let surge = 0;
-const surgeDecay = 0.948;
+const surgeDecay = 0.946;
 
 window.addEventListener('pointermove', (e) => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -318,7 +325,7 @@ window.addEventListener('pointerup', () => { isMouseDown = false; });
 window.addEventListener('keydown', (e) => { if (e.code === 'Space') triggerSurge(); });
 
 function triggerSurge() {
-  surge = Math.min(surge + 3.2, 8.0);
+  surge = Math.min(surge + 3.4, 8.5);
 }
 
 const quotes = [
@@ -335,13 +342,13 @@ const quotes = [
   "Quiet engines rewrite the visible skyline.",
   "The overlooked become the architecture.",
   "The mouse aligns the sparks. The click unleashes the surge.",
-  "Pt.29: denser GPU-driven multi-layer hyper-real streams, multi-octave turbulence, reflective ground, elevated PBR, unbreakable rise.",
+  "Pt.30: optimized GPU-driven multi-layer hyper-real streams, denser multi-octave turbulence, reflective ground, elevated PBR, unbreakable rise.",
   "Hyper-real PBR + fully shader-animated particles on Three.js r187. The architecture refuses to fall.",
   "The quiet engine never stops rewriting the board.",
   "Underestimated determination is the architecture that outlasts every count.",
-  "Pt.29 remaster: stronger magnetic attraction, refined custom glow shaders, denser GPU particles, reflective ascent that cannot be counted out.",
+  "Pt.30 remaster: stronger magnetic attraction, refined custom glow shaders, denser GPU particles, reflective ascent that cannot be counted out.",
   "Fully remastered. Hyper-realistic WebGL ascent. Underestimated determination becomes the architecture.",
-  "Determination outlasts every underestimation. The rise continues. Pt.29."
+  "Determination outlasts every underestimation. The rise continues. Pt.30."
 ];
 let quoteIndex = 0;
 const quoteEl = document.getElementById('quote');
@@ -364,21 +371,21 @@ function animate() {
   const delta = clock.getDelta();
   time += delta;
 
-  const camRadius = 56 + Math.sin(time * 0.09) * 8;
-  camera.position.x = Math.sin(time * 0.05 + mouse.x * 0.65) * camRadius;
-  camera.position.z = Math.cos(time * 0.05 + mouse.x * 0.65) * camRadius;
-  camera.position.y = 18 + mouse.y * 13 + Math.sin(time * 0.18) * 4;
-  camera.lookAt(0, 24, 0);
+  const camRadius = 57 + Math.sin(time * 0.09) * 8.5;
+  camera.position.x = Math.sin(time * 0.05 + mouse.x * 0.68) * camRadius;
+  camera.position.z = Math.cos(time * 0.05 + mouse.x * 0.68) * camRadius;
+  camera.position.y = 18 + mouse.y * 14 + Math.sin(time * 0.18) * 4.2;
+  camera.lookAt(0, 25, 0);
 
-  const pulse = 1 + Math.sin(time * 2.8) * 0.14 + surge * 0.12;
+  const pulse = 1 + Math.sin(time * 2.9) * 0.15 + surge * 0.13;
   core.scale.setScalar(pulse);
-  core.rotation.y = time * 0.55;
-  core.rotation.x = Math.sin(time * 0.82) * 0.32;
+  core.rotation.y = time * 0.58;
+  core.rotation.x = Math.sin(time * 0.85) * 0.34;
 
-  spine.rotation.y = time * 0.24;
+  spine.rotation.y = time * 0.25;
 
   helices.forEach((h, i) => {
-    h.rotation.y = time * (0.028 + i * 0.014);
+    h.rotation.y = time * (0.03 + i * 0.015);
   });
 
   orbs.forEach(orb => {
@@ -386,10 +393,10 @@ function animate() {
     const angle = time * u.speed + u.offset;
     orb.position.x = Math.cos(angle) * u.radius;
     orb.position.z = Math.sin(angle) * u.radius;
-    orb.position.y = u.yBase + Math.sin(time * 0.92 + u.offset) * 4.5;
+    orb.position.y = u.yBase + Math.sin(time * 0.95 + u.offset) * 4.8;
   });
 
-  const attract = isMouseDown ? 0.055 : 0.016;
+  const attract = isMouseDown ? 0.058 : 0.017;
   particleSystems.forEach(system => {
     system.material.uniforms.uTime.value = time;
     system.material.uniforms.uSurge.value = surge;
@@ -400,9 +407,9 @@ function animate() {
   surge *= surgeDecay;
   if (surge < 0.004) surge = 0;
 
-  coreLight.intensity = 22 + surge * 13 + Math.sin(time * 4.0) * 3.0;
-  rimLight.intensity = 16 + surge * 8;
-  volumetricLight.intensity = 10 + surge * 5.5 + Math.sin(time * 2.3) * 2.4;
+  coreLight.intensity = 24 + surge * 14 + Math.sin(time * 4.1) * 3.2;
+  rimLight.intensity = 17 + surge * 9;
+  volumetricLight.intensity = 11 + surge * 6 + Math.sin(time * 2.4) * 2.6;
 
   composer.render();
 }
