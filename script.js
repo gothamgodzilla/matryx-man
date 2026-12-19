@@ -126,6 +126,29 @@ spine.position.y = 33;
 spine.castShadow = true;
 scene.add(spine);
 
+// Energy Rings - New for Pt.31
+const rings = [];
+for (let r = 0; r < 8; r++) {
+  const ringGeo = new THREE.TorusGeometry(4.5 + r * 2.2, 0.08, 16, 100);
+  const ringMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffaa55,
+    emissive: 0xff6600,
+    emissiveIntensity: 3.2,
+    metalness: 0.85,
+    roughness: 0.04,
+    clearcoat: 1,
+    transmission: 0.55,
+    ior: 1.75,
+    iridescence: 1,
+    iridescenceIOR: 1.85
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.userData = { speed: 0.15 + r * 0.03, yOffset: r * 7 };
+  scene.add(ring);
+  rings.push(ring);
+}
+
 // Helices
 const helices = [];
 for (let h = 0; h < 10; h++) {
@@ -181,7 +204,7 @@ for (let i = 0; i < 52; i++) {
   orbs.push(orb);
 }
 
-// Enhanced GPU Particle System
+// Enhanced GPU Particle System (same shaders)
 const particleVertexShader = `
   attribute float seed;
   attribute vec3 initialPos;
@@ -342,13 +365,13 @@ const quotes = [
   "Quiet engines rewrite the visible skyline.",
   "The overlooked become the architecture.",
   "The mouse aligns the sparks. The click unleashes the surge.",
-  "Pt.30: optimized GPU-driven multi-layer hyper-real streams, denser multi-octave turbulence, reflective ground, elevated PBR, unbreakable rise.",
+  "Pt.31: optimized GPU-driven multi-layer hyper-real streams, denser multi-octave turbulence, reflective ground, energy rings, elevated PBR, unbreakable rise.",
   "Hyper-real PBR + fully shader-animated particles on Three.js r187. The architecture refuses to fall.",
   "The quiet engine never stops rewriting the board.",
   "Underestimated determination is the architecture that outlasts every count.",
-  "Pt.30 remaster: stronger magnetic attraction, refined custom glow shaders, denser GPU particles, reflective ascent that cannot be counted out.",
+  "Pt.31 remaster: stronger magnetic attraction, refined custom glow shaders, denser GPU particles, energy rings, reflective ascent that cannot be counted out.",
   "Fully remastered. Hyper-realistic WebGL ascent. Underestimated determination becomes the architecture.",
-  "Determination outlasts every underestimation. The rise continues. Pt.30."
+  "Determination outlasts every underestimation. The rise continues. Pt.31."
 ];
 let quoteIndex = 0;
 const quoteEl = document.getElementById('quote');
@@ -383,6 +406,12 @@ function animate() {
   core.rotation.x = Math.sin(time * 0.85) * 0.34;
 
   spine.rotation.y = time * 0.25;
+
+  // Animate energy rings
+  rings.forEach((ring, i) => {
+    ring.position.y = (time * ring.userData.speed * 8 + ring.userData.yOffset) % 70 - 5;
+    ring.rotation.z = time * 0.2 + i;
+  });
 
   helices.forEach((h, i) => {
     h.rotation.y = time * (0.03 + i * 0.015);
