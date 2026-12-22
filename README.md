@@ -1,6 +1,6 @@
 # MatryxX · Underestimated Determination
 
-**Fully Remastered · Pt.32** — WebGL animated hyper-realistic cinematic experience. Optimized GPU-driven multi-layer rising particles with custom ShaderMaterial for size/color/glow variation, denser multi-octave turbulence + strong mouse/touch magnetic attraction with falloff and surge response, elevated PBR spine/helix/core/orbs/rings (clearcoat, transmission, iridescence IOR 1.9+, ThicknessMinimum/Maximum), reflective metallic ground plane, multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography and narrative. Built on Three.js r187.
+**Fully Remastered · Pt.33** — WebGL animated hyper-realistic cinematic experience. Optimized GPU-driven multi-layer rising particles with custom ShaderMaterial for size/color/glow variation, denser multi-octave turbulence + strong mouse/touch magnetic attraction with falloff and surge response, elevated PBR spine/helix/core/orbs/rings (clearcoat, transmission, iridescence IOR 1.9+, ThicknessMinimum/Maximum), reflective metallic ground plane, multi-light cinematic rig with volumetric glow approximation, mouse-influenced orbit + parallax, touch + keyboard + click surge, refined typography and narrative. Built on Three.js r187.
 
 ## What this is
 
@@ -34,9 +34,9 @@ What begins as overlooked sparks becomes an unstoppable rise.
 
 The mouse draws the overlooked into alignment. The click unleashes the surge.
 
-Pt.32: optimized GPU-driven multi-layer iridescent streams, denser multi-octave turbulence, reflective ground, elevated volumetric presence, energy rings, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR + shader particles with magnetic attraction on Three.js r187.
+Pt.33: denser optimized GPU-driven multi-layer iridescent streams, stronger multi-octave turbulence, reflective ground, elevated volumetric presence, energy rings, clearer signal, unbreakable rise. The architecture of becoming undeniable. Hyper-real PBR + shader particles with magnetic attraction on Three.js r187.
 
 ---
 
 *gothamgodzilla / matryx-man*
-*Revised & remastered · WebGL hyper-real particle ascension with custom shaders, mouse attraction, reflective ground, energy rings & surge · Pt.32 · 2026*
+*Revised & remastered · WebGL hyper-real particle ascension with custom shaders, mouse attraction, reflective ground, energy rings & surge · Pt.33 · 2026*
